@@ -1,0 +1,9 @@
+# PC-3844 work log
+
+1. Read the registered open-line circuit statement and the related state-design and quantum-circuit papers. Searched Physics Commons for prior PC-3844 issues, with no matching issue before this submission.
+2. Verified the swap-sign kernel and its Ising bridge representation with exact rational arithmetic in 2,720 transition rows. The finite check covered local dimensions 2 through 5 and even chain lengths 2 through 8. The proof uses symbolic arguments for general sizes.
+3. Formalized the two-copy Haar twirl, independent gate averages, Choi block decomposition, and parity coordinates. Proved the single-spin likelihood contraction and converted it to a depth guarantee. Proved the collision lower estimate via mean-spin deficits and the odd-depth palindrome identity, then derived the registered anticoncentration implication.
+4. Compiled both proofs with the original task definitions and the pinned Lean 4.35.0 toolchain. The original-definition audit took 30.17 seconds and used only `propext`, `Classical.choice`, and `Quot.sound`.
+5. The initial original verifier run of the one-theorem draft hit the outer timeout. A subsequent run of the full two-theorem candidate returned in 184.79 seconds, rejecting both at `PC003844.unitaryCompactSpace`. Compiling identical registered setup text as the `Challenge` and `Solution` modules revealed the module-specific private names in the resulting proof terms. See [original verifier output](original_definition_check.txt) and [paired diagnostic](compactspace_pair_probe.txt).
+6. On a separate local copy, removed the `private` modifier from the named helper in the challenge and the assembled candidate. The same comparator accepted both theorems in 210.04 seconds and returned L4. [Local diagnostic](maintainer_probe.txt)
+7. Prepared the standalone submission and recorded reproducibility commands, the unmodified checker result, and a task-scoped trajectory excerpt.

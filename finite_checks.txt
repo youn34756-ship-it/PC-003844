@@ -1,0 +1,2 @@
+2720 exact row matches and detailed-balance checks.
+All sixteen (q,n) pairs reproduce the odd-depth palindrome identity and collision monotonicity through depth 11.

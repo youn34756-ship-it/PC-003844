@@ -1,0 +1,2 @@
+{"valid": false, "level": null, "milestone": null, "score": null, "message": "accepted 0/2: []; time all:91s PC003844.anticoncentration_implies_relative_two_design:47s PC003844.logarithmic_depth_relative_two_design:47s; rejected ['PC003844.anticoncentration_implies_relative_two_design', 'PC003844.logarithmic_depth_relative_two_design']; first rejection [PC003844.anticoncentration_implies_relative_two_design]: error: Const does not match between challenge and target 'PC003844.unitaryCompactSpace'"}
+whole=184.79 seconds

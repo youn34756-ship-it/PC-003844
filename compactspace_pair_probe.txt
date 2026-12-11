@@ -1,0 +1,20 @@
+Frozen source identical: True
+Challenge
+theorem PC003844.unitaryCompactSpace : ∀ (ι : Type) [inst : Fintype ι] [inst_1 : DecidableEq ι],
+  CompactSpace (UnitaryOn ι) :=
+fun ι [Fintype ι] [DecidableEq ι] =>
+  have hbox := isCompact_univ_pi fun x => isCompact_univ_pi fun x => isCompact_closedBall 0 1;
+  isCompact_iff_compactSpace.mp
+    (IsCompact.of_isClosed_subset hbox isClosed_unitary fun ⦃U⦄ hU i a j a_1 =>
+      Eq.mpr (id (Eq.trans Metric.mem_closedBall._simp_1 (congrFun' (congrArg LE.le (dist_zero_right (U i j))) 1)))
+        (_private.Challenge.0.PC003844.unitary_entry_norm_le_one ⟨U, hU⟩ i j))
+
+Solution
+theorem PC003844.unitaryCompactSpace : ∀ (ι : Type) [inst : Fintype ι] [inst_1 : DecidableEq ι],
+  CompactSpace (UnitaryOn ι) :=
+fun ι [Fintype ι] [DecidableEq ι] =>
+  have hbox := isCompact_univ_pi fun x => isCompact_univ_pi fun x => isCompact_closedBall 0 1;
+  isCompact_iff_compactSpace.mp
+    (IsCompact.of_isClosed_subset hbox isClosed_unitary fun ⦃U⦄ hU i a j a_1 =>
+      Eq.mpr (id (Eq.trans Metric.mem_closedBall._simp_1 (congrFun' (congrArg LE.le (dist_zero_right (U i j))) 1)))
+        (_private.Solution.0.PC003844.unitary_entry_norm_le_one ⟨U, hU⟩ i j))
