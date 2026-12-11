@@ -26,3 +26,9 @@ LEAN_CHECK_TIMEOUT=300 timeout 300s python3 -I check.py "$probe/submission"
 ```
 
 The local diagnostic accepted both theorems in 210.04 seconds and returned L4 with score 2. The original task package's recorded result remains `valid: false`. [Local diagnostic result](maintainer_probe.txt)
+
+## Physics Commons reruns
+
+The maintainer reran commit `21a3b0d4842d` with the registered setup inserted and the relevant helper made public on both sides. That run accepted both theorems (A/L4, score 2) in 325 seconds. The next automated check ran commit `00295f4ae74b` directly and returned 0/2 at `PC003844.unitaryCompactSpace`. Both commits have the same Lean source, with SHA-256 `57f0bfb61785d32195ec4241e0e85fe09ab3dc74428d6f2860278ee511d8b27d`. [Maintainer's setup](https://github.com/OpenRSI-Foundation/physics-commons/issues/495#issuecomment-7611674951) · [Passing rerun](https://github.com/OpenRSI-Foundation/physics-commons/issues/495#issuecomment-7612102963) · [Latest automatic check](https://github.com/OpenRSI-Foundation/physics-commons/issues/495#issuecomment-7626222314)
+
+A further local run with the diagnostic setup hit the 300-second outer timeout before it reported a verdict. The configuration has produced a passing verdict, and the wall time has varied between runs. A maintainer rerun in the passing configuration has been requested for the current submission. [Rerun request](https://github.com/OpenRSI-Foundation/physics-commons/issues/495#issuecomment-7632248382)
