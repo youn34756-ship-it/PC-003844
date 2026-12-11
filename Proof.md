@@ -2,7 +2,13 @@
 
 This argument gives both registered mathematical conclusions. The two proofs compile in Lean 4.35.0. See the verification record in [README.md](README.md).
 
-An official issue search for PC-3844 returned no matching submission on 11 December 2026. Belkin, Allen and Clark obtain the sign-block formula for the multiplicative error and give numerical evidence for logarithmic depth on the open line. Heinrich, Haferkamp, Roth and Helsen prove the state-design implication. The argument below derives the unitary bounds through a one-dimensional Ising chain. [Registered problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3844) · [Belkin, Allen and Clark, Appendix A](https://arxiv.org/html/2510.23726v1#A1) · [Heinrich et al.](https://arxiv.org/abs/2510.23719)
+Belkin, Allen and Clark obtain the sign-block formula for the multiplicative error and give numerical evidence for logarithmic depth on the open line. Heinrich, Haferkamp, Roth and Helsen prove the state-design implication. [Registered problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3844) · [Belkin, Allen and Clark, Appendix A](https://arxiv.org/html/2510.23726v1#A1) · [Heinrich et al.](https://arxiv.org/abs/2510.23719)
+
+## Relationship to prior work
+
+The $q=2$ case of the logarithmic-depth theorem on even open chains overlaps with Theorem 1 of Zixuan He, which covers open qubit chains with either starting parity. The proofs share the reduction of the two-copy Choi comparison to probability ratios in the local swap sectors (§3), the use of prefix parities to express bond updates as alternating Ising heat-bath updates (§4), and the contraction of the log-likelihood oscillation under a single spin flip by changing at most two adjacent Bernoulli resampling laws (§5 and Appendix B). [He, *Logarithmic-depth relative two-designs in ordinary brickwork circuits*, Zenodo v1.0, 30 November 2026](https://doi.org/10.5281/zenodo.24670314)
+
+The depth argument below extends the estimate to local dimensions $q>2$ on the registered even open chains. The contraction estimates use the $q$-dependent conditional probabilities and the decay parameter $\gamma=2q/(q^2+1)$. The other result beyond He's depth theorem is the collision-to-relative-unitary-design implication. A lower bound on the normalized all-zero-input collision excess controls the scale in the uniform channel bound, yielding a power-law bound on the relative unitary two-design error from that collision statistic.
 
 ## Exact channel reduction
 

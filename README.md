@@ -7,10 +7,10 @@ The proof reduces the two-copy channel to a Markov kernel on swap signs. The sig
 ## Verification
 
 - [Lean proof](submission/Solution.lean) · [Axiom audit](lean_audit.txt) · [Mathematical proof](Proof.md)
-- [Official comparator output](check_output.txt) · [Original definitions and checker diagnostic](Checker.md)
+- [Official passing rerun](https://github.com/OpenRSI-Foundation/physics-commons/issues/495#issuecomment-7612102963) · [Original comparator output](check_output.txt) · [Original definitions and checker diagnostic](Checker.md)
 - [Work log](log.md) · [Redacted Codex trajectory excerpt](trace/codex-pc3844.jsonl) · [Exact finite sanity check](finite_check.py)
 
-With the original registered definitions, the comparator rejected both theorems while comparing the compactness instance attached to Haar measure. A local diagnostic that made a single helper public in both Lean modules accepted both theorems within the stated limit. [Unmodified verdict](original_definition_check.txt) · [Local diagnostic](maintainer_probe.txt)
+Physics Commons fixed the private-helper comparison and reran the proof from commit `21a3b0d4842d` with the registered definitions inserted. Both theorems passed in 325 seconds with grade A, milestone L4, and score 2. The initial comparison failure and the local diagnostic are recorded separately. [Maintainer's fix](https://github.com/OpenRSI-Foundation/physics-commons/issues/495#issuecomment-7611674951) · [Official verdict](https://github.com/OpenRSI-Foundation/physics-commons/issues/495#issuecomment-7612102963) · [Initial verdict](original_definition_check.txt) · [Local diagnostic](maintainer_probe.txt)
 
 The standalone file compiled in 86.90 seconds during a concurrent verifier run. Both theorems use only `propext`, `Classical.choice`, and `Quot.sound`. Its SHA-256 is `57f0bfb61785d32195ec4241e0e85fe09ab3dc74428d6f2860278ee511d8b27d`.
 
@@ -37,5 +37,6 @@ python3 assemble_registered.py /path/to/tasks/PC-003844/tests/verifier/lean/Chal
 - Physics Commons (OpenRSI-Physics), problem PC-3844 and the original Lean registration. [Problem page](https://openrsi.foundation/openrsi-physics/#commons/p/PC-3844) · [Task package](https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks)
 - Daniel Belkin, James Allen and Bryan K. Clark, *Apparent Universal Behavior in 2nd Moments of Random Quantum Circuits*. [arXiv:2510.23726](https://arxiv.org/abs/2510.23726)
 - Markus Heinrich, Jonas Haferkamp, Ingo Roth and Jonas Helsen, *Anticoncentration Is (Almost) All You Need*. [arXiv:2510.23719](https://arxiv.org/abs/2510.23719)
+- Zixuan He, *Logarithmic-depth relative two-designs in ordinary brickwork circuits*, v1.0 (30 November 2026), for the open-chain qubit depth theorem and its proof. [DOI 10.5281/zenodo.24670314](https://doi.org/10.5281/zenodo.24670314)
 
 OpenAI Codex assisted with mathematical research, Lean formalization, and reproducibility checks. The author is Jing-Hong Han, College of Science, China Agricultural University.
